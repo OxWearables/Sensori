@@ -1,0 +1,115 @@
+{
+	"baseline": [
+		"Ethnic background",
+		"Sex",
+		"Alcohol drinking status",
+		"Smoking status",
+		"Age",
+		"BMI"
+	],
+	"age_sex_BMI": [
+		"Sex",
+		"Age",
+		"BMI"
+	],
+	"common_items": [
+		"Alcohol drinking status",
+		"Smoking status",
+		"Self-rated health"
+	],
+	"accavg_accstd": [
+		"acc-overall-avg",
+		"acc-overall-sd"
+	],
+	"all_devices": [
+		"acc-overall-avg",
+		"acc-overall-sd",
+		"light-overall-avg",
+		"moderate-vigorous-overall-avg",
+		"sedentary-overall-avg",
+		"MET-overall-avg",
+		"StepsDayAvgAdjusted",
+		"WalkingDayAvgAdjusted(mins)",
+		"CadencePeak1Adjusted(steps/min)",
+		"CadencePeak30Adjusted(steps/min)",
+		"Cadence95thAdjusted(steps/min)",
+		"overall_mean_sol_min",
+		"overall_mean_tst_min",
+		"overall_mean_waso_min",
+		"overall_mean_se_perc",
+		"overall_mean_wake_min",
+		"overall_mean_nrem_min",
+		"overall_mean_rem_min"
+	],
+	"all_devices_accel": [
+		"acc-overall-avg",
+		"acc-overall-sd",
+		"light-overall-avg",
+		"moderate-vigorous-overall-avg",
+		"sedentary-overall-avg",
+		"MET-overall-avg"
+	],
+	"all_devices_sleep": [
+		"overall_mean_sol_min",
+		"overall_mean_tst_min",
+		"overall_mean_waso_min",
+		"overall_mean_se_perc",
+		"overall_mean_wake_min",
+		"overall_mean_nrem_min",
+		"overall_mean_rem_min"
+	],
+	"all_devices_step": [
+		"StepsDayAvgAdjusted",
+		"WalkingDayAvgAdjusted(mins)",
+		"CadencePeak1Adjusted(steps/min)",
+		"CadencePeak30Adjusted(steps/min)",
+		"Cadence95thAdjusted(steps/min)"
+	],
+	"ukb_health": [
+		"Long-standing illness",
+		"Getting up easily",
+		"Morning chronotype",
+		"Nap during day",
+		"Sleeplessness",
+		"Daytime dozing",
+		"Mood swings",
+		"Snoring",
+		"Happiness",
+		"Shortness of breath",
+		"Brisk walking pace",
+		"Wheezing in the chest"
+	],
+	"elsa_physical_function": [
+		"Walk 100 yards",
+		"Sit 2 hours",
+		"Stand from chair",
+		"Climb several flights",
+		"Climb one flight",
+		"Stoop/crouch/kneel",
+		"Reach above shoulder",
+		"Push/pull objects",
+		"Lift/carry >10 lb",
+		"Pick up 5p coin"
+	],
+	"nhanes_physical_function": [
+		"Walk 1/4 mile",
+		"Walk 10 steps",
+		"Stoop/crouch/kneel",
+		"Lift/carry",
+		"House chores",
+		"Prepare meals",
+		"Walk between rooms",
+		"Stand from chair",
+		"Get in/out of bed",
+		"Eat with utensils",
+		"Dress self",
+		"Stand long periods",
+		"Sit long periods",
+		"Reach overhead",
+		"Grasp small objects",
+		"Go out to events",
+		"Attend social events",
+		"Leisure at home",
+		"Push/pull objects"
+	]
+}

@@ -1,0 +1,41 @@
+# Shared-organ LoRA fine-tuning. Run seeds 0 through 4 with a separate output directory for each.
+#   python -m sensori.finetune out_dir=runs/seed0 seed=0
+
+defaults:
+  - config_data   # data_registry.ukb: the tabular (wear start, death) and CALIBER tables for the labels
+  - _self_
+  - optional local: paths   # config/local/paths.yaml, not tracked by git: your paths
+  - override hydra/job_logging: stdout
+
+out_dir: ??? # one new folder per run: config.yaml, metrics.jsonl, model.pt, embeddings/
+checkpoint: ??? # pretrained Sensori checkpoint
+cache_dir: ??? # its pre_token cache (main.py mode=inference test_data.output=pre_token)
+disease_lists: ??? # folder with disease_targets_diagnosis.txt and disease_categories.csv (disease -> organ group)
+
+# Validation split: random participants, fixed by split_seed (independent of seed)
+val_fraction: 0.5 # fraction of participants held out for validation
+split_seed: 0
+
+# Model
+target: organ # organ (6 groups, positive if any disease in the group is prevalent) | disease (102 individual targets)
+lora_rank: 4 # r > 0: LoRA, W + B A of rank r (B starts at zero) on every encoder weight matrix (attention q,k,v and
+             # output, FFN in and out); only the adapters, the final LayerNorm and the readout train, and the adapters
+             # are merged into the weights before model.pt is saved; 0: all encoder weights train
+
+# AdamW with linear warmup and cosine decay to zero. Each day has weight 1/n_i for its participant.
+# The final epoch is saved.
+epochs: 3
+batch_days: 256 # the last partial batch of an epoch is dropped
+lr: 3.0e-3 # encoder (LoRA adapters)
+head_lr: 1.0e-3 # readout
+warmup: 0.05 # fraction of all steps
+pos_weight: none # none | balanced: BCE positive weight per target is 1 or negatives/positives
+seed: 0 # readout initialisation and day order
+
+# Hydra writes nothing itself: finetune.py saves config.yaml.
+hydra:
+  run:
+    dir: ${out_dir}
+  output_subdir: null
+  job:
+    chdir: false

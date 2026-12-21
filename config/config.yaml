@@ -1,0 +1,82 @@
+defaults:
+  - config_model
+  - config_data   # cohort paths, shared with config_eval.yaml
+  - _self_
+  - optional local: paths   # config/local/paths.yaml, not tracked by git: your paths
+
+mode: pretraining # pretraining | inference
+# pretraining: resume this Lightning checkpoint (optimizer, epoch, step); null starts from scratch.
+# inference: embed test_data.datasets with this checkpoint. Null downloads sensori_pretrained.pt.
+checkpoint_path: null
+
+# Data
+min_wear_hours: 22 # keep days worn at least this long, in training and embedding (released model: 22); 0 keeps all
+train_data:
+  data_path: ${data_registry.ukb100k_train.data_path} # or a list of folders, pooled
+  batch_size: 20
+  num_workers: 8
+  prefetch_factor: 2 # batches each loader worker keeps ready
+  augmentation:
+    scale: false
+    scale_std: 0.1
+    channel_swap: true
+    jitter: false
+    jitter_std: 0.001 # per-axis Gaussian noise standard deviation, in g
+    rotation: true # one independent random 3D rotation per day
+
+# Cohorts to embed: every checkpoint_interval epochs in pretraining, once in inference. Days are embedded as
+# recorded; to augment them (e.g. a rotation test), add '+test_data.augmentation={scale: false, channel_swap: true,
+# rotation: true, jitter: false}'.
+test_data:
+  # Names are data_registry keys: evaluation finds each cohort's embedding file (<name>_embs.npy) by this name.
+  datasets:
+    ukb100k_train: ${data_registry.ukb100k_train.data_path}
+    ukb100k_test: ${data_registry.ukb100k_test.data_path}
+    ckb: ${data_registry.ckb.data_path}
+    elsa: ${data_registry.elsa.data_path}
+    nhanes: ${data_registry.nhanes.data_path}
+  batch_size: 64
+  num_workers: 6
+  # What to save per day: embedding (<name>_embs.npy, as the probes read it), or pre_token, post_token (the
+  # Transformer's input and output: tokens x 768, 288 tokens of minutes_per_token=5) or 1min (1440 x 512), written batch
+  # by batch to <name>_<output>.npy (float16, one row per day, read with mmap_mode='r') with <name>_<output>_days.csv
+  # (participant and day_id of each row).
+  output: embedding
+
+# Pretraining
+max_epochs: 50
+learning_rate: 1e-4
+warmup_steps: 0 # linear warmup
+lr_cooldown_start_step: null # null keeps the LR stable for an open-ended run
+lr_cooldown_steps: 0 # (1 - sqrt) decay to zero over these steps
+feature_grad_mult: 0.1 # gradient scale for the CNN only (wav2vec 2.0: 0.1); under AdamW it mainly changes clipping
+max_grad_norm: 1.0 # clip the total gradient norm to this value
+
+# Hyperparameters
+mask_prob: 0.5 # overlapping spans can reduce the masked fraction when mask_length > 1
+mask_length: 1
+n_negatives: 30
+activity_weighted_masked_loss: true
+masked_logit_temp: 0.1
+contrastive_logit_temp: 0.1
+contrastive_weight: 0.1
+# Optional local loss: intensity-matched, same-person contrast between pre-Transformer tokens (off by default).
+local_weight: 0
+local_logit_temp: 0.1
+
+# System settings
+seed: 123
+device_num: 1
+precision: bf16-mixed # first CNN block stays FP32
+inference_precision: null # CUDA override. Null uses the checkpoint's precision or, if absent, precision above.
+model_compile: true
+wandb_mode: disabled
+log_dir: runs # runs are saved under <log_dir>/<exp_name>/<date and time>/
+exp_name: ${mode}
+checkpoint_interval: 50 # cadence for both checkpoints and test-data embeddings
+log_every_n_steps: 5
+
+# One folder per run: resolved config (.hydra/), logs, checkpoints/ and embeddings/.
+hydra:
+  run:
+    dir: ${log_dir}/${exp_name}/${now:%Y-%m-%d_%H-%M-%S}

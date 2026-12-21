@@ -1,0 +1,233 @@
+{
+    "categorical_mappings": {
+        "Morning chronotype": {
+            "More a 'morning' than 'evening' person": 1,
+            "Definitely a 'morning' person": 1,
+            "More an 'evening' than a 'morning' person": 0,
+            "Definitely an 'evening' person": 0,
+            "Do not know": null,
+            "Prefer not to answer": null
+        },
+        "Smoking status": {
+            "No": 0,
+            "Yes": 1,
+            "Yes, on most or all days": 1,
+            "Only occasionally": 1,
+            "Prefer not to answer": null
+        },
+        "Nap during day": {
+            "Never/rarely": 0,
+            "Sometimes": 1,
+            "Usually": 1,
+            "Prefer not to answer": null
+        },
+        "Self-rated health": {
+            "Excellent": 1,
+            "Very good": 1,
+            "Good": 1,
+            "Fair": 0,
+            "Poor": 0,
+            "Do not know": null,
+            "Don't know": null,
+            "Prefer not to answer": null,
+            "Refused": null,
+            "Not applicable": null
+        },
+        "Long-standing illness": {
+            "No": 0,
+            "Yes": 1,
+            "Do not know": null,
+            "Prefer not to answer": null
+        },
+        "Sex": {
+            "Female": 0,
+            "Male": 1
+        },
+        "Ethnic background": {
+            "British": 1,
+            "Any other white background": 1,
+            "Irish": 1,
+            "White": 1,
+            "White and Asian": 0,
+            "Caribbean": 0,
+            "Chinese": 0,
+            "Pakistani": 0,
+            "White and Black African": 0,
+            "Other ethnic group": 0,
+            "Any other mixed background": 0,
+            "African": 0,
+            "White and Black Caribbean": 0,
+            "Indian": 0,
+            "Any other Black background": 0,
+            "Any other Asian background": 0,
+            "Bangladeshi": 0,
+            "Mixed": 0,
+            "Asian or Asian British": 0,
+            "Black or Black British": 0,
+            "Do not know": null,
+            "Prefer not to answer": null
+        },
+        "Alcohol drinking status": {
+            "Never": 0,
+            "No": 0,
+            "Current": 1,
+            "Previous": 0,
+            "Prefer not to answer": null
+        },
+        "Getting up easily": {
+            "Fairly easy": 1,
+            "Very easy": 1,
+            "Not very easy": 0,
+            "Not at all easy": 0,
+            "Do not know": null,
+            "Prefer not to answer": null
+        },
+        "Sleeplessness": {
+            "Usually": 1,
+            "Sometimes": 1,
+            "Never/rarely": 0,
+            "Prefer not to answer": null
+        },
+        "Mood swings": {
+            "No": 0,
+            "Yes": 1,
+            "Do not know": null,
+            "Prefer not to answer": null
+        },
+        "Happiness": {
+            "Extremely happy": 1,
+            "Very happy": 1,
+            "Moderately happy": 1,
+            "Moderately unhappy": 0,
+            "Very unhappy": 0,
+            "Extremely unhappy": 0,
+            "Do not know": null,
+            "Prefer not to answer": null
+        },
+        "Snoring": {
+            "No": 0,
+            "Yes": 1,
+            "Prefer not to answer": null,
+            "Do not know": null
+        },
+        "Daytime dozing": {
+            "Never/rarely": 0,
+            "Sometimes": 1,
+            "Often": 1,
+            "All of the time": 1,
+            "Prefer not to answer": null,
+            "Do not know": null
+        },
+        "Brisk walking pace": {
+            "Slow pace": 0,
+            "Steady average pace": 0,
+            "Brisk pace": 1,
+            "None of the above": null,
+            "Prefer not to answer": null
+        },
+        "Shortness of breath": {
+            "No": 0,
+            "Yes": 1,
+            "Do not know": null,
+            "Prefer not to answer": null
+        },
+        "Wheezing in the chest": {
+            "No": 0,
+            "Yes": 1,
+            "Do not know": null,
+            "Prefer not to answer": null
+        },
+        "Walk 100 yards": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Sit 2 hours": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Stand from chair": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Climb several flights": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Climb one flight": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Stoop/crouch/kneel": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Reach above shoulder": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Push/pull objects": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Lift/carry >10 lb": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Pick up 5p coin": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Walk 1/4 mile": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Walk 10 steps": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Lift/carry": {
+            "$ref": "physical_function_difficulty"
+        },
+        "House chores": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Prepare meals": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Walk between rooms": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Get in/out of bed": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Eat with utensils": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Dress self": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Stand long periods": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Sit long periods": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Reach overhead": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Grasp small objects": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Go out to events": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Attend social events": {
+            "$ref": "physical_function_difficulty"
+        },
+        "Leisure at home": {
+            "$ref": "physical_function_difficulty"
+        }
+    },
+    "shared_mappings": {
+        "physical_function_difficulty": {
+            "Not mentioned": 0,
+            "Mentioned": 1,
+            "No difficulty": 0,
+            "Some difficulty": 1,
+            "Much difficulty": 1,
+            "Unable to do": 1,
+            "Do not do this activity": null,
+            "Refused": null,
+            "Don't know": null,
+            "Not applicable": null
+        }
+    }
+}

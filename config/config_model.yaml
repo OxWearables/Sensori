@@ -1,0 +1,20 @@
+# Conv1D configuration: 600-sample receptive field; GroupNorm in the first block.
+# First conv/norm/GELU block stays FP32; later blocks follow the precision context.
+conv_bias: false
+conv_layer_config: [
+  [512, 10, 5],
+  [512, 3, 2],
+  [512, 3, 2],
+  [512, 3, 2],
+  [512, 2, 2],
+  [512, 3, 2],
+  [512, 3, 2],
+]
+
+# Transformer configuration
+dropout: 0.1
+minutes_per_token: 5 # minutes represented by each Transformer token
+encoder_ffn_dim: 3072
+encoder_attention_heads: 12
+encoder_dim: 768
+encoder_layers: 8

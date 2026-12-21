@@ -1,0 +1,87 @@
+defaults:
+  - config_data   # cohort paths (data_registry)
+  - _self_
+  - optional local: paths   # config/local/paths.yaml, not tracked by git: your paths
+
+# Registry key for the data used to fit the probe.
+# If test_set is null, evaluation uses k-fold splits within this set.
+fit_set: ukb100k_train
+
+# Held-out evaluation set(s). A single data_registry key (e.g. ukb100k_test) evaluates
+# one held-out cohort; a list [a, b] evaluates several from one shared fitted probe.
+# Leave null for k-fold cross-validation within fit_set.
+test_set: [ukb100k_test, ckb, elsa, nhanes]
+
+# Folder of embedding files, <cohort>_embs.npy per registry cohort: <run>/embeddings of an inference run, or
+# <run>/embeddings/epoch_<N> of a pretraining run. Used for embedding features, and to evaluate every feature set on
+# the participants with embeddings.
+embedding_dir: ???
+embedding_prefix: '' # Set to finetuned_ to read finetuned_<cohort>_embs.npy.
+normalize_embeddings: true
+
+# Optional test-time observation-length sensitivity analysis (requires an embedding feature set).
+multi_day_consistency: false
+test_minimum_days: 6 # retain test participants with at least this many valid days
+test_used_days: 6    # average the first N valid test days; a list, e.g. [1,2,3,4,5,6], scores every N from one fit
+
+seed: 111
+n_fold: 5
+bootstrap_n: 1000
+
+backend: gpu
+# linear_probe: scikit-learn on cpu, or on gpu when Python starts with SCIPY_ARRAY_API=1 (else it falls back to cpu);
+# Cox probes: TorchSurv on gpu, scikit-survival on cpu (gpu falls back to cpu when unavailable)
+# bootstrap: the same Torch implementation on cpu or gpu (gpu falls back to cpu when unavailable)
+
+model_name: sensori # a label for scripts that launch several models; the probe code does not read it
+# Results go to <output_dir>/<fit_set>[_to_<test_set>]/f_<feature_set>_e_<eval_task>[_days<test_used_days>].csv
+# (the day count is added when multi_day_consistency is on). Runs that differ otherwise need their own output_dir.
+output_dir: probe_results
+
+# Participant-level predictions contain participant identifiers: keep them where the cohort data may be held.
+# They go next to the results as <results file stem>_individual_predictions_<target>.csv, one file per target.
+save_individual_predictions: false
+
+# Probe estimators and their regularization, one block per model class.
+# Inner CV searches each block's cv_grid on the training folds, then refits on the full fold.
+# Cox probes can stop the search early (cv_patience).
+probe:
+  inner_cv: true       # Select C (classification) or alpha (regression and Cox) by inner CV.
+                       # For cross-cohort evaluation, set probe.inner_cv=false to use the fixed values below.
+  cv_folds: 5          # inner-CV fold count shared by all tunable probes
+
+  # Grids are for z-scored features (normalize_features: true).
+  classification:
+    C: 0.001            # used without inner CV (cross-cohort probes); smaller C means stronger regularization
+    class_weight: balanced
+    cv_grid: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]  # C values searched by inner CV
+  regression:
+    alpha: 1000.0       # used without inner CV (cross-cohort probes); larger alpha means stronger regularization
+    cv_grid: [1.0e-2, 1.0e-1, 1.0, 10.0, 100.0, 1000.0, 10000.0]  # alpha values searched by inner CV
+  cox:
+    tau: 6.0            # years since the start of wear at which risk is evaluated (Uno's C)
+    alpha: 100.0        # used without inner CV
+    ties: breslow       # tied event times: breslow or efron (cox.ties of glmnet; coxph's default is efron)
+    # alpha values searched by inner CV: the one with the highest cross-validated partial likelihood is selected, as
+    # cv.glmnet does for Cox models (its lambda is alpha / participants). alpha below 0.1 diverges
+    cv_grid: [0.1, 0.316228, 1.0, 3.16228, 10.0, 31.6228, 100.0, 316.228, 1000.0, 3162.28, 10000.0, 31622.8, 100000.0]
+    cv_patience: 2      # the search goes from the strongest alpha down and stops after this many alphas in a row
+                        # without improvement (null: every alpha is fitted); the weakest alphas are the slow fits
+    washout: 0.5        # years after the start of wear; participants diagnosed by then are excluded
+    # landmark analyses add +probe.cox.landmark=true: participants who died by the end of the washout are excluded
+
+impute_features: true
+normalize_features: true # z-score continuous features using training-fold statistics
+
+eval_task: age_sex_BMI # feature set, column name, risk, or diagnosis (risk and diagnosis: UKB cohorts only)
+feature_set: embedding
+# Disease phenotypes to evaluate when eval_task is risk or diagnosis (e.g. [diabetes_t2, COPD]); null runs every phenotype
+# of the outcome table.
+disease_targets: null
+
+# run with -m to run the whole sweep
+hydra:
+  sweeper:
+    params:
+      eval_task: age_sex_BMI # baseline, all_devices
+      feature_set: embedding # baseline, all_devices, embedding, baseline+all_devices, baseline+embedding

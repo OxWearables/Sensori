@@ -1,0 +1,220 @@
+---
+layout: default
+title: Learning health from a day in motion
+description: A self-supervised foundation model for 24-hour wrist movement.
+---
+
+<section class="hero">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">A foundation model for human movement</p>
+      <h1>Learning health from a day in <em>motion.</em></h1>
+      <p class="hero-deck">Sensori learns general-purpose health representations directly from 24 hours of raw wrist movement—preserving the rhythms, transitions and context that conventional summaries leave behind.</p>
+      <div class="hero-actions">
+        {% if site.links.paper != "" %}<a class="button" href="{{ site.links.paper }}">Read the paper <span aria-hidden="true">↗</span></a>{% else %}<a class="button" href="{{ '/resources/' | relative_url }}">Paper &amp; resources <span aria-hidden="true">→</span></a>{% endif %}
+        <a class="text-link" href="{{ '/tutorials/' | relative_url }}">Explore the tutorials <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-signal" aria-label="Animated tri-axial wrist movement signal">
+      <div class="signal-meta"><span>00:00</span><span>24:00</span></div>
+      <div class="motion-plot" aria-hidden="true">
+        <canvas data-motion-signal></canvas>
+        <div class="axis-legend"><span>x</span><span>y</span><span>z</span></div>
+        <div class="activity-regions"><span>rest</span><span>walking</span><span>daily activity</span><span>sleep</span></div>
+      </div>
+      <div class="signal-caption">
+        <strong>24 hours</strong>
+        <span>one continuous representation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="metrics-band" aria-label="Study scale">
+  <div class="shell metrics-grid">
+    <div><strong>126,414</strong><span>participants</span></div>
+    <div><strong>704,652</strong><span>person-days</span></div>
+    <div><strong>24 hours</strong><span>per representation</span></div>
+    <div><strong>10 Hz</strong><span>raw tri-axial signal</span></div>
+  </div>
+</section>
+
+<section class="section shell results-section">
+  <div class="section-heading compact-heading">
+    <div><p class="eyebrow">Main results</p><h2>A day of movement reaches further.</h2></div>
+    <p>Sensori moves from pre-defined movement signals towards one representation evaluated across behaviour, populations and health outcomes.</p>
+  </div>
+
+  <div class="landscape-grid">
+    <figure class="landscape-card reveal" aria-labelledby="diagnosis-landscape-title">
+      <header>
+        <p class="chart-index">01 / Classification</p>
+        <h3 id="diagnosis-landscape-title">Prevalent disease</h3>
+      </header>
+      <div class="landscape-chart" aria-hidden="true">
+        <span class="landscape-y-label">Outcomes with reported added value</span>
+        <div class="landscape-y-ticks"><span>68</span><span>34</span><span>0</span></div>
+        <div class="landscape-plot">
+          {% for study in site.data.landing_page_literature %}
+            {% if study.plot_panel == "diagnosis" %}
+              <span class="landscape-point {{ study.point_class }}" style="--point-x: {{ study.plot_x }}%; --point-y: {{ study.plot_y }}%;">
+                <i></i><b>{{ study.study }}</b><small>{{ study.plot_label }}</small>
+              </span>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="landscape-x-ticks"><span style="--tick-x: 10%;">8 h</span><span style="--tick-x: 39%;">24 h</span><span style="--tick-x: 90%;">7 d</span></div>
+        <span class="landscape-x-label">Represented recording span · log scale</span>
+      </div>
+      <figcaption>Sensori improved 68 of 101 conditions beyond clinical covariates. Prior studies use different outcomes and comparators.</figcaption>
+    </figure>
+
+    <figure class="landscape-card reveal" aria-labelledby="prognosis-landscape-title">
+      <header>
+        <p class="chart-index">02 / Prediction</p>
+        <h3 id="prognosis-landscape-title">Incident disease</h3>
+      </header>
+      <div class="landscape-chart" aria-hidden="true">
+        <span class="landscape-y-label">Outcomes with reported added value</span>
+        <div class="landscape-y-ticks"><span>40</span><span>20</span><span>0</span></div>
+        <div class="landscape-plot">
+          {% for study in site.data.landing_page_literature %}
+            {% if study.plot_panel == "prognosis" %}
+              <span class="landscape-point {{ study.point_class }}" style="--point-x: {{ study.plot_x }}%; --point-y: {{ study.plot_y }}%;">
+                <i></i><b>{{ study.study }}</b><small>{{ study.plot_label }}</small>
+              </span>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="landscape-x-ticks"><span style="--tick-x: 10%;">8 h</span><span style="--tick-x: 39%;">24 h</span><span style="--tick-x: 90%;">7 d</span></div>
+        <span class="landscape-x-label">Represented recording span · log scale</span>
+      </div>
+      <figcaption>Sensori improved six-year risk prediction for 40 of 94 conditions.</figcaption>
+    </figure>
+  </div>
+
+  <div class="landscape-notes">
+    <p><span class="legend-dot legend-dot-sensori"></span>Sensori: paired-bootstrap 95% CI excludes zero</p>
+    <p><span class="legend-dot legend-dot-prior"></span>Selected wearable studies: study-specific comparator</p>
+    <p>Sources: <a href="https://proceedings.mlr.press/v267/erturk25a.html">WBM</a>; <a href="https://arxiv.org/abs/2607.06617">Inertia-1</a>; <a href="https://arxiv.org/abs/2605.22759">SensorFM</a>; <a href="https://doi.org/10.1038/s41591-023-02440-2">Schalkamp et al.</a></p>
+  </div>
+
+  <div class="evidence-heading">
+    <p class="eyebrow">Evidence index</p>
+    <h3>One signal, tested from minutes to years.</h3>
+  </div>
+  <div class="result-grid">
+    <article class="result-card result-card-coral reveal">
+      <div class="comparison-key" aria-hidden="true">
+        <span><i></i><b>Handcrafted</b></span>
+        <span><i></i><b>Time-series</b><small>MOMENT · Chronos-2</small></span>
+        <span><i></i><b>Multimodal wearable</b><small>UniMTS · NormWear</small></span>
+        <span><i></i><b>Movement</b><small>Bio-PM · Harnet30</small></span>
+      </div>
+      <div><p class="result-label">Seven baselines</p><h3>Across model families</h3><p>Sensori was evaluated against handcrafted features, general-purpose time-series models, multimodal wearable models and domain-specific movement models.</p></div>
+    </article>
+    <article class="result-card result-card-violet reveal">
+      <div class="trait-composition" aria-label="18 traits: 6 physical-activity, 5 step and 7 sleep traits">
+        <span style="--trait-size: 6"><b>6</b><small>activity</small></span>
+        <span style="--trait-size: 5"><b>5</b><small>steps</small></span>
+        <span style="--trait-size: 7"><b>7</b><small>sleep</small></span>
+      </div>
+      <div><p class="result-label">18 behavioural traits</p><h3>A day keeps its structure</h3><p>Frozen day embeddings recovered six physical-activity, five step and seven sleep measures across all four cohorts (Pearson’s <i>r</i>, 0.39–0.96).</p></div>
+    </article>
+    <article class="result-card result-card-blue reveal">
+      <div class="cohort-connections" role="img" aria-label="Four cohorts across the United Kingdom, China and the United States">
+        <span class="cohort-country"><b>United Kingdom</b><small>UKB · ELSA</small></span>
+        <i aria-hidden="true"></i>
+        <span class="cohort-country"><b>China</b><small>CKB</small></span>
+        <i aria-hidden="true"></i>
+        <span class="cohort-country"><b>United States</b><small>NHANES</small></span>
+      </div>
+      <div><p class="result-label">Four population cohorts</p><h3>Across three countries</h3><p>Linear probes fitted in UKB transferred to CKB, ELSA and NHANES without refitting.</p></div>
+    </article>
+    <article class="result-card result-card-lime reveal">
+      <div class="disease-pair" aria-label="68 of 101 prevalent and 40 of 94 incident disease outcomes improved">
+        <div><span style="--fraction: 67.33%"></span><b>68/101</b><small>classification</small></div>
+        <div><span style="--fraction: 42.55%"></span><b>40/94</b><small>six-year risk</small></div>
+      </div>
+      <div><p class="result-label">Disease outcomes</p><h3>Beyond clinical covariates</h3><p>Sensori added predictive information for prevalent classification and six-year incident risk prediction in UKB.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="closer-section">
+  <div class="section shell">
+    <div class="section-heading compact-heading">
+      <div><p class="eyebrow">Selected results</p><h2>A closer look at the signal.</h2></div>
+      <p>Three views of the same representation: local activities, population-level characteristics and disease prediction.</p>
+    </div>
+
+    <div class="closer-grid">
+      <figure class="detail-card detail-card-har reveal" aria-labelledby="har-title">
+        <header><p class="chart-index">01 / Minute scale</p><h3 id="har-title">Activity recognition</h3></header>
+        <div class="benchmark-key"><span><i></i>Sensori Cohen’s κ</span><span>Rank among eight approaches</span></div>
+        <div class="benchmark-list">
+          <div><span>PAMAP2 <small>1st</small></span><i><b style="--score: 86.8%"></b></i><strong>0.868 <small>± 0.049</small></strong></div>
+          <div><span>RealWorld <small>1st</small></span><i><b style="--score: 86.2%"></b></i><strong>0.862 <small>± 0.041</small></strong></div>
+          <div><span>WISDM <small>1st</small></span><i><b style="--score: 83.5%"></b></i><strong>0.835 <small>± 0.073</small></strong></div>
+          <div><span>CAPTURE-24 <small>1st</small></span><i><b style="--score: 84.9%"></b></i><strong>0.849 <small>± 0.009</small></strong></div>
+        </div>
+        <figcaption>Mean Cohen’s κ ± s.d. across five participant-wise cross-validation folds. Sensori ranked first on all four datasets against seven baselines.</figcaption>
+      </figure>
+
+      <figure class="detail-card detail-card-cohort reveal" aria-labelledby="cohort-title">
+        <header><p class="chart-index">02 / Day scale</p><h3 id="cohort-title">Across cohorts</h3></header>
+        <div class="cohort-matrix" role="table" aria-label="Prediction performance for sex, age and BMI across four cohorts">
+          <div class="matrix-row matrix-head" role="row">
+            <span role="columnheader">Cohort</span><span role="columnheader">Sex<small>AUROC</small></span><span role="columnheader">Age<small>Pearson’s r</small></span><span role="columnheader">BMI<small>Pearson’s r</small></span>
+          </div>
+          <div class="matrix-row" role="row"><b role="rowheader">UKB</b><span class="metric-sex" role="cell">0.997</span><span class="metric-age" role="cell">0.893</span><span class="metric-bmi" role="cell">0.833</span></div>
+          <div class="matrix-row" role="row"><b role="rowheader">CKB</b><span class="metric-sex" role="cell">0.993</span><span class="metric-age" role="cell">0.808</span><span class="metric-bmi" role="cell">0.701</span></div>
+          <div class="matrix-row" role="row"><b role="rowheader">ELSA</b><span class="metric-sex" role="cell">0.991</span><span class="metric-age" role="cell">0.888</span><span class="metric-bmi" role="cell">0.831</span></div>
+          <div class="matrix-row" role="row"><b role="rowheader">NHANES</b><span class="metric-sex" role="cell">0.993</span><span class="metric-age" role="cell">0.764</span><span class="metric-bmi" role="cell">0.774</span></div>
+        </div>
+        <figcaption>Linear probes were fitted in UKB and evaluated without refitting in held-out UKB, CKB, ELSA and NHANES.</figcaption>
+      </figure>
+
+      <figure class="detail-card detail-card-disease reveal" aria-labelledby="disease-title">
+        <div class="disease-copy">
+          <header><p class="chart-index">03 / Health outcome</p><h3 id="disease-title">Disease prediction</h3></header>
+          <p>Gains from adding Sensori to clinical covariates in the held-out UKB test set: the five largest for prevalent and for incident disease.</p>
+          <p class="disease-caveat">These are population-level results, not an individual diagnostic product.</p>
+        </div>
+        <div class="delta-plot delta-plot-list" role="img" aria-label="Gain from adding Sensori to clinical covariates, with paired-bootstrap 95% confidence intervals. Prevalent disease, delta AUROC: Type 1 diabetes 0.236 (0.180 to 0.293); Respiratory failure 0.231 (0.137 to 0.328); Parkinson’s disease 0.229 (0.141 to 0.307); Schizophrenia-related disorders 0.228 (0.122 to 0.337); Bipolar disorder 0.190 (0.120 to 0.259). Incident disease, delta Uno's C-index: Essential tremor 0.192 (0.081 to 0.300); Parkinson’s disease 0.180 (0.111 to 0.248); Alcohol problems 0.141 (0.089 to 0.192); Depression 0.138 (0.076 to 0.194); Sjögren’s disease 0.128 (0.033 to 0.232).">
+          <div class="delta-axis"><span>0</span><span>0.1</span><span>0.2</span><span>0.3</span><span>0.4</span></div>
+          <p class="delta-group">Prevalent · ΔAUROC</p>
+          <div class="delta-row"><span>Type 1 diabetes</span><i><em style="--ci-start: 45%; --ci-width: 28.25%"></em><b style="--delta: 59%"></b></i><strong>+0.236</strong></div>
+          <div class="delta-row"><span>Respiratory failure</span><i><em style="--ci-start: 34.25%; --ci-width: 47.75%"></em><b style="--delta: 57.75%"></b></i><strong>+0.231</strong></div>
+          <div class="delta-row"><span>Parkinson’s disease</span><i><em style="--ci-start: 35.25%; --ci-width: 41.5%"></em><b style="--delta: 57.25%"></b></i><strong>+0.229</strong></div>
+          <div class="delta-row"><span>Schizophrenia-related disorders</span><i><em style="--ci-start: 30.5%; --ci-width: 53.75%"></em><b style="--delta: 57%"></b></i><strong>+0.228</strong></div>
+          <div class="delta-row"><span>Bipolar disorder</span><i><em style="--ci-start: 30%; --ci-width: 34.75%"></em><b style="--delta: 47.5%"></b></i><strong>+0.190</strong></div>
+          <p class="delta-group">Incident, six-year · ΔUno’s C-index</p>
+          <div class="delta-row"><span>Essential tremor</span><i><em style="--ci-start: 20.25%; --ci-width: 54.75%"></em><b style="--delta: 48%"></b></i><strong>+0.192</strong></div>
+          <div class="delta-row"><span>Parkinson’s disease</span><i><em style="--ci-start: 27.75%; --ci-width: 34.25%"></em><b style="--delta: 45%"></b></i><strong>+0.180</strong></div>
+          <div class="delta-row"><span>Alcohol problems</span><i><em style="--ci-start: 22.25%; --ci-width: 25.75%"></em><b style="--delta: 35.25%"></b></i><strong>+0.141</strong></div>
+          <div class="delta-row"><span>Depression</span><i><em style="--ci-start: 19%; --ci-width: 29.5%"></em><b style="--delta: 34.5%"></b></i><strong>+0.138</strong></div>
+          <div class="delta-row"><span>Sjögren’s disease</span><i><em style="--ci-start: 8.25%; --ci-width: 49.75%"></em><b style="--delta: 32%"></b></i><strong>+0.128</strong></div>
+          <p>Points: gain over clinical covariates · bars: paired-bootstrap 95% CI</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="results-cta">
+  <div class="shell results-cta-grid">
+    <div>
+      <p class="eyebrow">Continue reading</p>
+      <h2>The result is the beginning.</h2>
+    </div>
+    <div>
+      <p>Read the ideas behind Sensori, then explore the manuscript, code and tutorials.</p>
+      <div class="results-cta-links">
+        <a class="button button-light" href="{{ '/white-paper/' | relative_url }}">Read the white paper <span aria-hidden="true">→</span></a>
+        <a class="text-link text-link-light" href="{{ '/resources/' | relative_url }}">Paper &amp; resources <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>

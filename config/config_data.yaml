@@ -1,0 +1,47 @@
+# @package _global_
+
+# Data registry of the study, loaded by config.yaml (pretraining, inference: train_data and test_data read their
+# folders from it) and config_eval.yaml (linear probes).
+# One entry per cohort: its master table, its prepared device table and its folder of day arrays (data_path).
+# `ukb` holds the tables shared by the UKB cohorts; each of them refers to them (${data_registry.ukb.*}) and adds
+# its own data_path.
+# A cohort's key is also the name of its embedding file (<key>_embs.npy).
+# Set paths for the cohorts you use in config/local/paths.yaml (ignored by Git) or on the command line,
+# e.g. data_registry.nhanes.data_path=/path. Start paths.yaml with `# @package _global_` on its own line,
+# then use the same data_registry layout as below.
+# Optional `subset` restricts a cohort's participants by columns of its tables, {column: condition}:
+#   a range    {min: a, max: b}   a <= x < b, either bound may be left out
+#   values     Female  or  [British, Irish]
+# NHANES uses it for its age range. For a subgroup analysis add conditions on the command line, e.g.
+#   '+data_registry.ukb100k_test.subset={Sex: Female}'   '+data_registry.nhanes.subset={BMI: {min: 30}}'
+# (the second keeps the NHANES age range) and give the run its own output_dir. A condition that names an unknown
+# column or value, or leaves nobody, is an error.
+
+data_registry:
+  ukb:  # tables shared by the UKB cohorts below
+    tabular_path: null
+    caliber_outcome_path: null
+    device_path: null
+  ukb100k_train:
+    tabular_path: ${data_registry.ukb.tabular_path}
+    caliber_outcome_path: ${data_registry.ukb.caliber_outcome_path}
+    device_path: ${data_registry.ukb.device_path}
+    data_path: null
+  ukb100k_test:
+    tabular_path: ${data_registry.ukb.tabular_path}
+    caliber_outcome_path: ${data_registry.ukb.caliber_outcome_path}
+    device_path: ${data_registry.ukb.device_path}
+    data_path: null
+  ckb:
+    tabular_path: null
+    device_path: null
+    data_path: null
+  elsa:
+    tabular_path: null
+    device_path: null
+    data_path: null
+  nhanes:
+    tabular_path: null
+    device_path: null
+    data_path: null
+    subset: {Age: {min: 43, max: 80}} # 43 <= Age < 80
